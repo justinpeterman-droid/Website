@@ -4,7 +4,7 @@ Instructions for Cursor Cloud Agents working in this repository.
 
 ## Overview
 
-This repo hosts the **Hometown Serenity** marketing site for Ashley Romero, CMH, CAHA. It is a static **Astro 5** single-page site styled with **Tailwind CSS 3** and the Framer Brandora design language (Inter font, card shadows, scroll-reveal).
+This repo hosts the **Hometown Serenity** marketing site for Ashley Romero, CMH, CAHA. It is a static **Astro 5** site with a home page (`/`) and free library route (`/library`), styled with **Tailwind CSS 3** and the Framer Brandora design language (Inter font, card shadows, scroll-reveal).
 
 **Deploy target:** Vercel (not Netlify). See `README.md` for domain setup.
 
@@ -34,21 +34,29 @@ Build verified: `npm run build` completes successfully.
 
 ```
 src/
-  content/site.ts       # All copy, links, contact — single source of truth
+  content/site.ts       # Core copy, links, contact, CTAs, and site images
+  content/media.ts      # Free library catalog and media paths
   layouts/BaseLayout.astro
-  components/           # Nav, Hero, Credentials, Services, Showcase, Mission,
-                        # Reflection, About, CTABand, FAQ, Footer, ScrollReveal
-  pages/index.astro     # Wires all sections
+  layouts/SiteLayout.astro
+  components/           # Nav, Hero, Credentials, Services, Archive, Mission,
+                        # Reflection, About, CTABand, FAQ, Footer, motion helpers
+  pages/index.astro     # Home page sections
+  pages/library.astro   # Free video/audio library route
   styles/global.css     # Framer design tokens + scroll-reveal utilities
-public/                 # favicon.ico, favicon.png, favicon.svg
+public/
+  images/               # Site images referenced as /images/*
+  media/                # Library video/audio files and thumbnails
+  favicon.ico, favicon.png, favicon.svg
 .cursor/agents/         # Project-scoped custom agents
 ```
 
 ## Content changes
 
-1. Edit **`src/content/site.ts`** for any visible copy, links, or CTAs.
-2. Do not hardcode URLs in components — import from `site.ts`.
-3. Run `npm run build` after substantive changes.
+1. Edit **`src/content/site.ts`** for core visible copy, links, contact details, CTAs, FAQ entries, navigation, footer cards, and site image paths.
+2. Edit **`src/content/media.ts`** for the `/library` catalog. Put referenced files under `public/media/`.
+3. Put site images under **`public/images/`** and reference them as `/images/<file-name>`.
+4. Do not hardcode booking, social, image, or media URLs in components. Import from `site.ts` or `media.ts`.
+5. Run `npm run build` after substantive changes.
 
 ## Section map
 
@@ -58,13 +66,13 @@ public/                 # favicon.ico, favicon.png, favicon.svg
 | Hero | `Hero.astro` | — |
 | Credentials | `Credentials.astro` | — |
 | Services | `Services.astro` | `#services` |
-| Showcase | `Showcase.astro` | — |
+| Library | `Archive.astro` | `/library` |
 | Approach | `Mission.astro` | `#approach` |
 | Reflection | `Reflection.astro` | — |
 | About | `About.astro` | `#about` |
-| Booking CTA | `CTABand.astro` | `#contact` |
-| FAQ | `FAQ.astro` | — |
-| Footer | `Footer.astro` | — |
+| Booking CTA | `CTABand.astro` | — |
+| FAQ | `FAQ.astro` | `#faq` |
+| Footer / Contact | `Footer.astro` | `#contact` |
 
 ## Target branch
 
@@ -80,13 +88,13 @@ public/                 # favicon.ico, favicon.png, favicon.svg
 
 ## Handoff — remaining work
 
-Another agent built the initial site (PR #1). Useful next tasks:
+Useful next tasks:
 
 1. **Deploy to Vercel** and attach `hometownserenity.com` (DNS steps in README).
-2. **Add OG/social image** — `BaseLayout.astro` has placeholder meta tags; add `og:image` and a `public/og-image` asset.
-3. **Replace stock imagery** — `Showcase.astro` uses an Unsplash placeholder; swap for Ashley's Canva photos from `justinpeterman-droid/Project` if needed.
-4. **Retire Framer placeholder** — stop linking `snow-rules-755686.framer.app` once Vercel is live.
-5. **Privacy page** — not yet implemented; add `src/pages/privacy.astro` before launch if required.
+2. **Ingest launch assets** — add every `/images/*` file referenced by `src/content/site.ts` and every `/media/*` file referenced by `src/content/media.ts`; see `public/images/README.md` and `public/media/README.md`.
+3. **Verify social previews** — `BaseLayout.astro` includes `og:image` for `/images/hero-forest.jpg`; add `twitter:image` if Twitter/X card previews need the same explicit image.
+4. **Retire Framer placeholder references outside the repo** — source code no longer links to `snow-rules-755686.framer.app`, but social bios or older collateral may still need updating after Vercel cutover.
+5. **Privacy strategy** — footer privacy and terms links currently point to `site.contact.supportFormUrl` (Google Form). Add `src/pages/privacy.astro` only if a hosted privacy page is required before launch.
 
 ## Custom agents
 
