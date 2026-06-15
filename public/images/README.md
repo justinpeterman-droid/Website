@@ -10,7 +10,7 @@ Place site images in this folder and reference them from code with root-relative
 
 ## Current Required Files
 
-The current site content expects these files:
+The current live routes expect these files:
 
 ```text
 hero-forest.jpg
@@ -28,6 +28,8 @@ preview-support.jpg
 ```
 
 Missing files will not fail `npm run build`, but they will render as broken images in the browser and can break social previews.
+
+`src/components/Showcase.astro` also references `showcase-meditation.jpg`, but `Showcase` is not currently imported by `src/pages/index.astro` or `src/pages/library.astro`. Add that image only if the Showcase component is re-enabled.
 
 ## Add Or Replace An Image
 

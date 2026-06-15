@@ -34,7 +34,7 @@ Static output is written to `dist/`.
 
 Site imagery lives in `public/images/` and is referenced with root-relative paths such as `/images/hero-forest.jpg`. The same hero image is used by Open Graph metadata in `src/layouts/BaseLayout.astro`.
 
-Current code expects these image paths:
+Current live routes expect these image paths:
 
 ```text
 /images/hero-forest.jpg
