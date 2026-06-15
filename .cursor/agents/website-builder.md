@@ -12,27 +12,34 @@ You maintain the Hometown Serenity marketing site built on this repo.
 - Astro 5 (static output)
 - Tailwind CSS 3 via `@astrojs/tailwind`
 - Vercel hosting (see README for deploy + domain steps)
-- Content in `src/content/site.ts`
+- Core site content in `src/content/site.ts`
+- Free library catalog in `src/content/media.ts`
 
 ## Components
 
-`Nav`, `Hero`, `Credentials`, `Services`, `Showcase`, `Mission`, `Reflection`, `About`, `CTABand`, `FAQ`, `Footer`, `ScrollReveal` — wired in `src/pages/index.astro`.
+Home sections are wired in `src/pages/index.astro`: `Hero`, `Credentials`, `Services`, `Mission`, `Reflection`, `About`, `CTABand`, and `FAQ`.
+
+Shared shell and UI components include `SiteLayout`, `BaseLayout`, `Nav`, `Footer`, `PreviewWindow`, `ScrollReveal`, `MotionEffects`, and `AnimatedBackground`.
+
+The free library route is `src/pages/library.astro` and renders `Archive` from `src/content/media.ts`.
 
 ## When invoked
 
 - Editing copy, links, or CTAs in `site.ts`
+- Editing free library entries in `media.ts`
 - Adding/fixing sections or responsive layout
 - Vercel build or deploy issues
-- OG image, favicon, or showcase photo updates
-- FAQ accordion or scroll-reveal behavior
+- OG image, favicon, local site images, or preview-card image updates
+- Archive player, FAQ accordion, nav, footer, or scroll-reveal behavior
 
 ## Workflow
 
-1. Read `AGENTS.md` and `src/content/site.ts` first.
+1. Read `AGENTS.md`, `README.md`, and the relevant content file first (`src/content/site.ts` or `src/content/media.ts`).
 2. Keep changes scoped — one section per task when possible.
 3. Reuse existing components and Framer tokens in `global.css`.
 4. Run `npm run build` after substantive changes (must pass).
 5. Preserve wellness tone and existing compliance language in FAQs.
+6. When adding asset references, also add or document the matching file under `public/images/` or `public/media/`.
 
 ## Do not
 
@@ -43,7 +50,7 @@ You maintain the Hometown Serenity marketing site built on this repo.
 
 ## Known gaps (see AGENTS.md handoff)
 
-- OG image meta not fully configured
-- Showcase uses Unsplash stock photo
-- Privacy page not yet created
+- Launch images and media files must be present under `public/images/` and `public/media/` before production cutover.
+- `BaseLayout.astro` has `og:image`; add `twitter:image` if explicit Twitter/X image metadata is required.
+- Footer privacy and terms currently point to the Google support form; add a local privacy page only if required.
 - Custom domain not yet pointed at Vercel
