@@ -12,18 +12,22 @@ You maintain the Hometown Serenity marketing site built on this repo.
 - Astro 5 (static output)
 - Tailwind CSS 3 via `@astrojs/tailwind`
 - Vercel hosting (see README for deploy + domain steps)
-- Content in `src/content/site.ts`
+- Homepage/site content in `src/content/site.ts`
+- Free Library catalog in `src/content/media.ts`
 
 ## Components
 
-`Nav`, `Hero`, `Credentials`, `Services`, `Showcase`, `Mission`, `Reflection`, `About`, `CTABand`, `FAQ`, `Footer`, `ScrollReveal` — wired in `src/pages/index.astro`.
+`Nav`, `Hero`, `Credentials`, `Services`, `Mission`, `Reflection`, `About`, `CTABand`, `FAQ`, and `Footer` are wired into `src/pages/index.astro`.
+
+`Archive` powers `src/pages/library.astro`. `Showcase` is available but currently not mounted on the homepage.
 
 ## When invoked
 
 - Editing copy, links, or CTAs in `site.ts`
+- Editing Library copy or catalog entries in `media.ts`
 - Adding/fixing sections or responsive layout
 - Vercel build or deploy issues
-- OG image, favicon, or showcase photo updates
+- OG image, favicon, or local image updates under `public/images/`
 - FAQ accordion or scroll-reveal behavior
 
 ## Workflow
@@ -43,7 +47,8 @@ You maintain the Hometown Serenity marketing site built on this repo.
 
 ## Known gaps (see AGENTS.md handoff)
 
-- OG image meta not fully configured
-- Showcase uses Unsplash stock photo
-- Privacy page not yet created
+- OG/Twitter meta should be finalized with a dedicated social asset if needed
+- `Showcase.astro` is unused unless deliberately re-enabled
+- Privacy/Terms currently use the Google Form support URL; native pages are optional launch requirements
 - Custom domain not yet pointed at Vercel
+- Library sample entries need matching MP3/MP4/thumbnail uploads before launch

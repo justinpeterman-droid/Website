@@ -1,6 +1,6 @@
 # Media uploads
 
-Add your free video and audio files here. The site will stream and offer downloads automatically.
+Add your free video and audio files here. The Library page (`/library`) will stream and offer downloads automatically for files registered in `src/content/media.ts`.
 
 ## Folders
 
@@ -13,7 +13,7 @@ Add your free video and audio files here. The site will stream and offer downloa
 ## Add a new item
 
 1. Copy your file into the correct folder above.
-2. Open `src/content/media.ts` and add an entry to the `items` array:
+2. Open `src/content/media.ts` and add an entry to `archive.items`:
 
 ```ts
 {
@@ -34,3 +34,10 @@ Add your free video and audio files here. The site will stream and offer downloa
 - Keep video files under ~50MB when possible for faster loads.
 - Use square or 16:9 thumbnails (~800px wide) for best hover previews.
 - File names: use lowercase and hyphens, no spaces.
+- Paths in `src/content/media.ts` are public URLs. For example, `public/media/audio/grounding-breath.mp3` is referenced as `/media/audio/grounding-breath.mp3`.
+
+## Troubleshooting
+
+- If a Library row opens but the player shows a browser media error, confirm the `src` path in `archive.items` has a matching file under `public/media/`.
+- If hover previews are blank, either add the referenced thumbnail file or remove the `thumbnail` field for that item.
+- Empty `audio/`, `videos/`, and `thumbnails/` folders are kept with `.gitkeep` files so the upload locations exist before final media is available.
