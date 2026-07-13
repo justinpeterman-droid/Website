@@ -2,6 +2,8 @@
 
 Add your free video and audio files here. The site will stream and offer downloads automatically.
 
+The `/library` route reads its catalog from `src/content/media.ts`. Files in this folder are not discovered automatically; every public item needs a matching catalog entry.
+
 ## Folders
 
 | Folder | Formats |
@@ -29,8 +31,12 @@ Add your free video and audio files here. The site will stream and offer downloa
 
 3. Rebuild or refresh the dev server.
 
+The starter catalog currently includes planned examples such as `grounding-breath.mp3` and `identity-reflection.mp4`. Playback and downloads work only after the matching files are added to the paths listed in `src/content/media.ts`.
+
 ## Tips
 
 - Keep video files under ~50MB when possible for faster loads.
 - Use square or 16:9 thumbnails (~800px wide) for best hover previews.
 - File names: use lowercase and hyphens, no spaces.
+- Use public-root paths in the catalog, such as `/media/audio/file.mp3`; do not include the `public` prefix.
+- If an item opens but does not play, confirm the file exists, the extension matches the `type`, and the filename casing matches exactly.
