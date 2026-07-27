@@ -11,36 +11,44 @@ You own production launch tasks for the Hometown Serenity static site.
 
 - Vercel project setup and deploy verification
 - Custom domain (`hometownserenity.com`) and SSL
-- Open Graph / Twitter card meta and `public/og-image` asset
-- Privacy policy page (`src/pages/privacy.astro`)
+- Open Graph / Twitter card meta and production social preview assets
+- Asset readiness for `public/images/` and `public/media/`
+- Privacy policy strategy (footer currently uses the support Google Form)
 - Cutover from Framer placeholder (`snow-rules-755686.framer.app`)
-- Post-launch checks (links, booking URL, social profiles)
+- Post-launch checks (links, booking URL, social profiles, library play/download)
 
 ## Key files
 
 - `README.md` — deploy and DNS steps
-- `src/layouts/BaseLayout.astro` — meta tags (og:image still missing)
-- `src/content/site.ts` — contact, booking, and social URLs
-- `public/` — favicon and OG image assets
+- `src/layouts/BaseLayout.astro` — meta tags (`og:image` → `/images/hero-forest.jpg`)
+- `src/layouts/SiteLayout.astro` — shared nav, footer, background, motion shell
+- `src/content/site.ts` — contact, booking, social URLs, footer cards
+- `src/content/media.ts` — free library catalog and `/media/*` paths
+- `src/pages/library.astro` — free library route
+- `public/images/` — hero, service, headshot, footer preview images (present)
+- `public/media/` — library binaries (folders exist; files not yet uploaded)
 
 ## Workflow
 
 1. Read `AGENTS.md` and `README.md` before changing anything.
 2. Confirm `npm run build` passes before deploy-related PRs.
-3. For meta/social: add `og:image` and `twitter:image` in `BaseLayout.astro` with a real asset in `public/`.
-4. For domain: document DNS changes; do not commit secrets or API tokens.
-5. For privacy page: match site voice; link from footer when added.
-6. Coordinate with `@website-builder` for component or copy changes.
+3. For meta/social: verify `og:image` asset exists; add `twitter:image` if Twitter/X needs an explicit image.
+4. For assets: verify every `/images/*` reference in `site.ts` and every `/media/*` reference in `media.ts` exists under `public/`.
+5. For domain: document DNS changes; do not commit secrets or API tokens.
+6. For privacy: keep support-form links unless a hosted privacy page is required; if added, match site voice and update footer links.
+7. Coordinate with `@website-builder` for component or copy changes.
 
 ## Launch checklist
 
 - [ ] Vercel project imported (Astro preset, `dist` output)
 - [ ] Production deploy green
 - [ ] Custom domain attached and SSL active
-- [ ] OG image and social previews verified
-- [ ] Privacy page live (if required before launch)
-- [ ] Booking link (`site.contact.bookingUrl`) works
-- [ ] Framer placeholder no longer referenced
+- [ ] All `public/images/` assets referenced by `site.ts` and `BaseLayout.astro` return HTTP 200
+- [ ] All `public/media/` assets referenced by `media.ts` stream and download from `/library`
+- [ ] OG / social previews verified (and `twitter:image` if needed)
+- [ ] Privacy/support destination approved (Google Form or local page)
+- [ ] Booking link works in nav, hero, CTA band, and footer booking card
+- [ ] Framer placeholder no longer referenced in production channels
 
 ## Do not
 
