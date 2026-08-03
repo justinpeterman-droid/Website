@@ -11,25 +11,27 @@ You own production launch tasks for the Hometown Serenity static site.
 
 - Vercel project setup and deploy verification
 - Custom domain (`hometownserenity.com`) and SSL
-- Open Graph / Twitter card meta and `public/og-image` asset
-- Privacy policy page (`src/pages/privacy.astro`)
+- Open Graph / Twitter card meta and optional dedicated OG asset
+- Privacy/terms support surface
 - Cutover from Framer placeholder (`snow-rules-755686.framer.app`)
-- Post-launch checks (links, booking URL, social profiles)
+- Post-launch checks (links, booking URL, social profiles, Library media files)
 
 ## Key files
 
 - `README.md` — deploy and DNS steps
-- `src/layouts/BaseLayout.astro` — meta tags (og:image still missing)
-- `src/content/site.ts` — contact, booking, and social URLs
-- `public/` — favicon and OG image assets
+- `src/layouts/BaseLayout.astro` — document metadata, `og:image`, Twitter card, favicon
+- `src/content/site.ts` — contact, booking, support form, social URLs, image paths
+- `src/content/media.ts` — Library media catalog
+- `public/images/` — local site and preview images
+- `public/media/` — Library MP3/MP4/thumbnail uploads
 
 ## Workflow
 
 1. Read `AGENTS.md` and `README.md` before changing anything.
 2. Confirm `npm run build` passes before deploy-related PRs.
-3. For meta/social: add `og:image` and `twitter:image` in `BaseLayout.astro` with a real asset in `public/`.
+3. For meta/social: verify the current `og:image` (`/images/hero-forest.jpg`), add `twitter:image` if needed, and switch to a dedicated `public/og-image.*` asset only if launch previews need one.
 4. For domain: document DNS changes; do not commit secrets or API tokens.
-5. For privacy page: match site voice; link from footer when added.
+5. For privacy/terms: footer links currently use `site.contact.supportFormUrl`; if native pages are required, match site voice and update footer links through `site.ts`.
 6. Coordinate with `@website-builder` for component or copy changes.
 
 ## Launch checklist
@@ -37,10 +39,11 @@ You own production launch tasks for the Hometown Serenity static site.
 - [ ] Vercel project imported (Astro preset, `dist` output)
 - [ ] Production deploy green
 - [ ] Custom domain attached and SSL active
-- [ ] OG image and social previews verified
-- [ ] Privacy page live (if required before launch)
+- [ ] OG image, `twitter:image`, and social previews verified
+- [ ] Privacy/terms approach approved: Google Form support URL or native pages
 - [ ] Booking link (`site.contact.bookingUrl`) works
-- [ ] Framer placeholder no longer referenced
+- [ ] Library media `src` and thumbnail paths resolve for every `archive.items` entry
+- [ ] Framer placeholder no longer referenced in production channels
 
 ## Do not
 
